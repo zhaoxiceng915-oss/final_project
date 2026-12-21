@@ -9,24 +9,12 @@
 3. 擦乾感測區後，觀察到讀值回到 0。
 
 以上數字是感測器的原始讀值，單位並非濕度百分比。
-def read_value(prompt):
-    """讀取一個非負整數，輸入錯誤時讓使用者重新輸入。"""
-    while True:
-        try:
-            value = int(input(prompt))
-            if value >= 0:
-                return value
-        except ValueError:
-            pass
-        print("請輸入 0 或正整數，例如 0 或 6000。")
+## 如何測試感測器讀值差
 
+在電腦的 Thonny 開啟 check_reading.py，執行後依序輸入乾燥和碰水時的讀值。
 
-def calculate_difference(dry, wet):
-    """回傳碰水讀值減去乾燥讀值的差。"""
-    return wet - dry
-
-
-if __name__ == "__main__":
-    dry = read_value("請輸入乾燥時的讀值：")
-    wet = read_value("請輸入碰水時的讀值：")
-    print("讀值差（碰水－乾燥）：", calculate_difference(dry, wet))
+| 測試情況 | 輸入範例 | 預期結果 |
+|---|---|---|
+| 一般讀值 | 乾燥輸入 0，碰水輸入 6200 | 顯示讀值差 6200 |
+| 兩次讀值相同 | 乾燥輸入 100，碰水輸入 100 | 顯示讀值差 0 |
+| 輸入錯誤 | 輸入 -1 或 abc | 提示重新輸入，可以繼續操作 |
