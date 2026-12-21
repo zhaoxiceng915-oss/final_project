@@ -18,4 +18,4 @@ def calculate_difference(dry, wet):
 if __name__ == "__main__":
     dry = read_value("請輸入乾燥時的讀值：")
     wet = read_value("請輸入碰水時的讀值：")
-    print("讀值差（碰水－乾燥）：", calculate_difference(dry, wet))
+    print(f"讀值差（碰水－乾燥）：" {calculate_difference(dry, wet):.2f}")
